@@ -13,20 +13,20 @@ export function FAQ() {
 
   const faqs: FAQItem[] = [
     {
-      question: "Каковы средние сроки разработки проекта?",
-      answer: "Обычно разработка уникального веб-интерфейса занимает от 4 до 8 недель. Это включает исследование, дизайн UI/UX, программирование и отладку анимаций. Точные сроки зависят от масштаба проекта.",
+      question: "Каковы средние сроки разработки сайта?",
+      answer: "Создание лендинга под ключ занимает 5–10 рабочих дней. Более крупные корпоративные сайты разрабатываются за 2–4 недели, а интернет-магазины — от 3 до 5 недель в зависимости от каталога продукции.",
     },
     {
-      question: "Можете ли вы работать с моим готовым дизайном в Figma?",
-      answer: "Да, конечно. Я могу взять на себя исключительно разработку на Next.js и интеграцию анимаций GSAP, точно воссоздавая ваш дизайн по методологии Pixel-Perfect.",
+      question: "Можете ли вы сверстать сайт по моему макету в Figma?",
+      answer: "Да, конечно. Я могу выполнить только техническую часть: сверстать ваш дизайн на Next.js / React пиксель в пиксель, настроить формы обратной связи и выгрузить сайт на хостинг.",
     },
     {
       question: "Какова стоимость создания сайта?",
-      answer: "Каждый проект оценивается индивидуально, исходя из его сложности, требований к интерактивности и функционала. После детального обсуждения ваших задач я предоставлю подробное коммерческое предложение с фиксированной стоимостью.",
+      answer: "Итоговая стоимость зависит от сложности структуры, количества разделов и необходимых интеграций (оплата, CRM, калькуляторы). После обсуждения задачи я предложу несколько вариантов реализации под ваш бюджет.",
     },
     {
       question: "Оказываете ли вы поддержку после запуска сайта?",
-      answer: "Да, я предоставляю бесплатную техническую поддержку в течение 30 дней после релиза, чтобы гарантировать стабильность работы. Также возможна долгосрочная поддержка по ежемесячной подписке.",
+      answer: "Да, после релиза я предоставляю 30 дней бесплатной технической поддержки: слежу за стабильностью работы, помогаю с вопросами администрирования и хостинга.",
     },
   ];
 
@@ -35,14 +35,18 @@ export function FAQ() {
       id="faq"
       className="py-24 md:py-36 px-6 md:px-12 lg:px-20 bg-background max-w-[1400px] mx-auto border-t border-foreground/5"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Title */}
-        <div className="lg:col-span-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 xl:gap-24 items-start">
+        
+        {/* Title (Aligned baseline with card content using lg:pt-6) */}
+        <div className="lg:col-span-4 text-left lg:pt-6 lg:sticky lg:top-28">
+          <span className="text-xs uppercase tracking-widest text-accent font-semibold block mb-2 font-sans">
+            Частые вопросы —
+          </span>
           <h2 className="text-4xl md:text-5xl font-serif leading-tight text-foreground select-none">
             Вопросы <br className="hidden lg:block" />
             <span className="italic font-light text-accent">и ответы</span>.
           </h2>
-          <p className="text-base text-muted mt-4 font-sans max-w-[30ch]">
+          <p className="text-sm md:text-base text-muted mt-4 font-sans max-w-[30ch]">
             Если у вас остались другие вопросы, вы можете задать их лично через форму обратной связи.
           </p>
         </div>
@@ -54,17 +58,17 @@ export function FAQ() {
             return (
               <div
                 key={index}
-                className="bg-white rounded-2xl border border-foreground/5 overflow-hidden transition-all duration-300"
+                className="bg-white rounded-[20px] md:rounded-[24px] border border-foreground/5 overflow-hidden transition-all duration-300 hover:shadow-md"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full flex items-center justify-between text-left p-6 md:p-8 font-medium text-foreground hover:text-accent transition-colors duration-300"
+                  className="w-full flex items-center justify-between text-left p-6 md:p-8 font-medium text-foreground hover:text-accent transition-colors duration-300 cursor-pointer"
                 >
-                  <span className="text-base md:text-lg pr-4 font-serif">
+                  <span className="text-lg md:text-xl font-serif tracking-tight pr-4 font-medium">
                     {faq.question}
                   </span>
                   <div
-                    className={`p-1 border border-foreground/5 rounded-full bg-foreground/5 text-foreground transition-transform duration-300 ${
+                    className={`p-1.5 border border-foreground/5 rounded-full bg-foreground/5 text-foreground transition-transform duration-300 flex-shrink-0 ${
                       isOpen ? "rotate-180 bg-accent text-background border-accent" : ""
                     }`}
                   >
@@ -74,10 +78,10 @@ export function FAQ() {
 
                 <div
                   className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    isOpen ? "max-h-[200px] opacity-100 border-t border-foreground/5" : "max-h-0 opacity-0"
+                    isOpen ? "max-h-[300px] opacity-100 border-t border-foreground/5" : "max-h-0 opacity-0"
                   }`}
                 >
-                  <p className="p-6 md:p-8 text-muted leading-relaxed text-sm md:text-base">
+                  <p className="p-6 md:p-8 pt-4 md:pt-4 text-muted/90 leading-relaxed text-sm md:text-base font-light">
                     {faq.answer}
                   </p>
                 </div>
@@ -85,6 +89,7 @@ export function FAQ() {
             );
           })}
         </div>
+
       </div>
     </section>
   );

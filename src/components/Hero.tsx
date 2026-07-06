@@ -1,12 +1,9 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Headline } from "./hero/Headline";
-import { Subtext } from "./hero/Subtext";
-import { CTAButtons } from "./hero/CTAButtons";
-import { TabletMockup } from "./hero/TabletMockup";
 
 // Register useGSAP plugin
 gsap.registerPlugin(useGSAP);
@@ -17,250 +14,117 @@ export function Hero() {
   useGSAP(() => {
     if (!containerRef.current) return;
 
-    // Check for reduced motion preferences
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const leftElements = gsap.utils.toArray<HTMLElement>(".hero-element");
-    const gridLines = gsap.utils.toArray<HTMLElement>(".grid-line");
-
     if (prefersReducedMotion) {
-      // Accessibility: Skip motion, instantly set elements to natural positions and fade in
-      gsap.to(leftElements, {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        rotation: 0,
-        scale: 1,
-        duration: 0.5,
-        stagger: 0.05,
-      });
-      gsap.to(gridLines, {
-        opacity: 0.1,
-        duration: 0.5,
-      });
-      gsap.to(
-        [
-          ".tablet-frame",
-          ".mini-logo",
-          ".mini-nav",
-          ".mini-phone",
-          ".mini-btn",
-          ".mini-tag",
-          ".mini-title",
-          ".mini-desc",
-          ".mini-features",
-          ".mini-ctas",
-          ".mini-image",
-          ".mini-rating",
-        ],
-        {
-          opacity: 1,
-          x: 0,
-          y: 0,
-          rotation: 0,
-          scale: 1,
-          duration: 0.5,
-        }
-      );
+      gsap.set(".hero-fade", { opacity: 1, y: 0, scale: 1 });
       return;
     }
 
-    // Normal premium animation timeline
     const tl = gsap.timeline({
       defaults: {
-        ease: "power4.out",
+        ease: "power3.out",
       },
     });
 
-    // Fade in background grid lines first
+    // Smooth fade in and scale down for the background image
     tl.fromTo(
-      gridLines,
-      { scaleY: 0, scaleX: 0, opacity: 0 },
-      {
-        scaleY: 1,
-        scaleX: 1,
-        opacity: 0.08,
-        duration: 1.6,
-        stagger: 0.1,
-        ease: "power2.inOut",
-      }
+      ".hero-bg-container",
+      { opacity: 0, scale: 1.04 },
+      { opacity: 1, scale: 1, duration: 2.2, ease: "power2.out" }
     );
 
-    // Set initial scattered state for left side typography elements and animate to target
-    leftElements.forEach((el, index) => {
-      const randomX = gsap.utils.random(-80, -30);
-      const randomY = gsap.utils.random(-100, 100);
-      const randomRotate = gsap.utils.random(-8, 8);
-      const randomScale = gsap.utils.random(0.95, 1.05);
-
-      tl.fromTo(
-        el,
-        {
-          x: randomX,
-          y: randomY,
-          rotation: randomRotate,
-          scale: randomScale,
-          opacity: 0,
-        },
-        {
-          x: 0,
-          y: 0,
-          rotation: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 2.0,
-          ease: "power3.out",
-        },
-        // Stagger left side assemblies
-        index * 0.1 + 0.2
-      );
-    });
-
-    // Animate the tablet frame itself (tilts up dynamically)
+    // Fade-in-up for text elements
     tl.fromTo(
-      ".tablet-frame",
-      {
-        opacity: 0,
-        y: 100,
-        scale: 0.88,
-        rotationX: 15,
-        transformOrigin: "bottom center",
-      },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        rotationX: 0,
-        duration: 2.0,
-        ease: "power4.out",
-      },
-      0.3 // Starts 0.3s into the timeline
+      ".hero-text-element",
+      { opacity: 0, y: 25 },
+      { opacity: 1, y: 0, stagger: 0.12, duration: 1.2 },
+      "-=1.6"
     );
-
-    // Mini Elements flying in from the screen edges (ends of the screen) into the tablet
-    // 1. Mini Logo (from top-left edge)
-    tl.fromTo(
-      ".mini-logo",
-      { opacity: 0, x: -800, y: -400, rotation: -60, scale: 0.5 },
-      { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 2.2, ease: "power3.out" },
-      0.5
-    );
-
-    // 2. Mini Nav lines (from top-center edge)
-    tl.fromTo(
-      ".mini-nav",
-      { opacity: 0, x: -200, y: -600, rotation: 20 },
-      { opacity: 1, x: 0, y: 0, rotation: 0, duration: 2.2, ease: "power3.out" },
-      0.6
-    );
-
-    // 3. Mini Phone (from top-right edge)
-    tl.fromTo(
-      ".mini-phone",
-      { opacity: 0, x: 500, y: -300 },
-      { opacity: 1, x: 0, y: 0, duration: 2.2, ease: "power3.out" },
-      0.65
-    );
-
-    // 4. Mini Button (from top-right edge)
-    tl.fromTo(
-      ".mini-btn",
-      { opacity: 0, x: 600, y: -400, rotation: 45 },
-      { opacity: 1, x: 0, y: 0, rotation: 0, duration: 2.2, ease: "power3.out" },
-      0.7
-    );
-
-    // 5. Mini Tag (from left edge)
-    tl.fromTo(
-      ".mini-tag",
-      { opacity: 0, x: -1000, y: -100, rotation: -30 },
-      { opacity: 1, x: 0, y: 0, rotation: 0, duration: 2.2, ease: "power3.out" },
-      0.55
-    );
-
-    // 6. Mini Headline (from bottom-left edge)
-    tl.fromTo(
-      ".mini-title",
-      { opacity: 0, x: -900, y: 500, rotation: -15, scale: 0.8 },
-      { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 2.4, ease: "power3.out" },
-      0.65
-    );
-
-    // 7. Mini Description text (from bottom-left/center edge)
-    tl.fromTo(
-      ".mini-desc",
-      { opacity: 0, x: -700, y: 600 },
-      { opacity: 1, x: 0, y: 0, duration: 2.4, ease: "power3.out" },
-      0.75
-    );
-
-    // 8. Mini Features List (from bottom-left edge)
-    tl.fromTo(
-      ".mini-features",
-      { opacity: 0, x: -600, y: 650 },
-      { opacity: 1, x: 0, y: 0, duration: 2.4, ease: "power3.out" },
-      0.8
-    );
-
-    // 9. Mini Buttons/CTAs (from bottom edge)
-    tl.fromTo(
-      ".mini-ctas",
-      { opacity: 0, x: -400, y: 700, rotation: 10 },
-      { opacity: 1, x: 0, y: 0, rotation: 0, duration: 2.4, ease: "power3.out" },
-      0.85
-    );
-
-    // 10. Mini Image Preview card (from bottom-right / offscreen-right edge)
-    tl.fromTo(
-      ".mini-image",
-      { opacity: 0, x: 800, y: 300, rotation: 25, scale: 1.5 },
-      { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 2.6, ease: "power3.out" },
-      0.6
-    );
-
-    // 11. Mini Rating Badge (from bottom-right edge)
-    tl.fromTo(
-      ".mini-rating",
-      { opacity: 0, x: 700, y: 500 },
-      { opacity: 1, x: 0, y: 0, duration: 2.6, ease: "power3.out" },
-      0.9
-    );
-
   }, { scope: containerRef });
 
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[100dvh] flex items-center justify-center py-20 px-6 md:px-12 lg:px-20 overflow-hidden bg-background"
+      className="relative min-h-[100dvh] flex items-center bg-background overflow-hidden"
     >
-      {/* Decorative Editorial Background Grid Lines */}
-      <div className="absolute inset-0 pointer-events-none flex justify-between px-6 md:px-12 lg:px-20">
-        <div className="grid-line w-[1px] h-full bg-foreground origin-top opacity-0" />
-        <div className="grid-line w-[1px] h-full bg-foreground origin-top opacity-0 hidden md:block" />
-        <div className="grid-line w-[1px] h-full bg-foreground origin-top opacity-0 hidden md:block" />
-        <div className="grid-line w-[1px] h-full bg-foreground origin-top opacity-0" />
-      </div>
-      <div className="absolute inset-0 pointer-events-none flex flex-col justify-between py-20">
-        <div className="grid-line w-full h-[1px] bg-foreground origin-left opacity-0" />
-        <div className="grid-line w-full h-[1px] bg-foreground origin-left opacity-0" />
+      {/* Absolute background image container with masks to blend into page bg */}
+      <div className="hero-bg-container opacity-0 absolute bottom-0 right-0 h-[85dvh] w-full lg:w-[65%] pointer-events-none z-0">
+        <Image
+          src="/gleb_kovalev_enhanced.png"
+          alt="Глеб Ковалев — Разработчик"
+          fill
+          priority
+          className="object-cover"
+          style={{ 
+            objectPosition: "center bottom",
+            transform: "scale(1.18) translateX(-9%) translateY(7%)"
+          }}
+          sizes="(max-width: 1024px) 100vw, 65vw"
+        />
+        {/* Blending Gradients to ensure 100% seamless match with page background */}
+        {/* Left Side Fade (Desktop only) */}
+        <div className="absolute inset-y-0 left-0 w-[25%] bg-gradient-to-r from-background via-background/45 to-transparent hidden lg:block" />
+        
+        {/* Right Side Fade (Desktop only) */}
+        <div className="absolute inset-y-0 right-0 w-[10%] bg-gradient-to-l from-background to-transparent hidden lg:block" />
+        
+        {/* Top Side Fade (All screens) */}
+        <div className="absolute inset-x-0 top-0 h-[4%] bg-gradient-to-b from-background to-transparent" />
+        
+        {/* Bottom Side Fade (All screens) — helps transition table to the next section on scroll */}
+        <div className="absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-background to-transparent" />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Left Side: Typography & CTAs */}
-        <div className="hero-left lg:col-span-6 flex flex-col gap-8 text-left">
-          <div className="hero-element opacity-0 text-[10px] md:text-xs font-mono uppercase tracking-[0.22em] text-accent font-semibold">
-            Процесс разработки • Сборка сайта
+      {/* Decorative vertical lines from the grid (optional, but keep it elegant) */}
+      <div className="absolute inset-y-0 left-0 pointer-events-none flex justify-between px-6 md:px-12 lg:px-20 w-full z-10">
+        <div className="w-[1px] h-full bg-foreground/5" />
+        <div className="w-[1px] h-full bg-foreground/5 hidden md:block" />
+        <div className="w-[1px] h-full bg-foreground/5 hidden md:block" />
+        <div className="w-[1px] h-full bg-foreground/5" />
+      </div>
+
+      {/* Main Content Area */}
+      <div className="relative z-20 w-full max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 pt-28 pb-16 h-full flex flex-col justify-center">
+        <div className="max-w-[720px] flex flex-col gap-6 md:gap-8 items-start">
+          
+          {/* Top developer name tagline */}
+          <div className="hero-text-element opacity-0 text-sm md:text-base font-sans font-medium tracking-tight text-foreground/80">
+            Глеб Ковалев
           </div>
-          <Headline />
-          <Subtext />
-          <CTAButtons />
-        </div>
 
-        {/* Right Side: Tablet Mockup with 3D perspective wrapper */}
-        <div className="lg:col-span-6 w-full [perspective:1000px] flex items-center justify-center">
-          <TabletMockup />
+          {/* Main Headline */}
+          <h1 className="hero-text-element opacity-0 text-4xl sm:text-5xl md:text-6xl lg:text-[70px] font-sans font-semibold leading-[1.12] tracking-tight text-foreground select-none text-left">
+            Создаю сайты,<br />
+            которые помогают<br />
+            бизнесу получать<br />
+            клиентов
+          </h1>
+
+          {/* Services Tagline */}
+          <p className="hero-text-element opacity-0 text-sm sm:text-base text-muted font-sans font-normal tracking-wide text-left">
+            Лендинги • Корпоративные сайты • Редизайн
+          </p>
+
+          {/* Action Buttons */}
+          <div className="hero-text-element opacity-0 flex flex-wrap gap-4 font-sans mt-2">
+            <a
+              href="#contact"
+              className="group inline-flex items-center justify-center px-8 py-4 bg-foreground text-background text-sm font-semibold rounded-xl hover:bg-foreground/90 active:scale-[0.98] transition-all duration-300 shadow-sm"
+            >
+              Обсудить проект
+            </a>
+            
+            <a
+              href="#work"
+              className="group inline-flex items-center justify-center px-8 py-4 border border-foreground/10 bg-foreground/[0.02] text-foreground text-sm font-medium rounded-xl hover:bg-foreground/5 active:scale-[0.98] transition-all duration-300"
+            >
+              Смотреть работы
+            </a>
+          </div>
+
         </div>
       </div>
     </section>

@@ -21,9 +21,9 @@ export function Header() {
 
   const navLinks = [
     { label: "Проекты", href: "#work" },
-    { label: "О студии", href: "#about" },
-    { label: "Метод", href: "#process" },
+    { label: "Обо мне", href: "#about" },
     { label: "Услуги", href: "#services" },
+    { label: "Процесс", href: "#process" },
     { label: "Контакты", href: "#contact" },
   ];
 
@@ -41,7 +41,7 @@ export function Header() {
           href="#"
           className="text-lg font-serif font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity"
         >
-          Алексей Новиков
+          Глеб Ковалев
         </a>
 
         {/* Desktop Navigation */}
@@ -64,7 +64,7 @@ export function Header() {
             href="#contact"
             className="inline-flex items-center justify-center px-6 py-2.5 border border-foreground text-foreground text-xs font-semibold rounded-full hover:bg-foreground hover:text-background transition-all duration-300"
           >
-            Начать проект
+            Обсудить проект
           </a>
         </div>
 
@@ -107,7 +107,7 @@ export function Header() {
             onClick={() => setIsOpen(false)}
             className="w-full inline-flex items-center justify-center py-4 bg-foreground text-background text-sm font-medium rounded-full"
           >
-            Начать проект
+            Обсудить проект
           </a>
           <div className="text-center text-xs text-muted mt-6 font-mono">
             © {new Date().getFullYear()} • Создано с душой

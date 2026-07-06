@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="border-t border-foreground/5 bg-background px-6 md:px-12 lg:px-20 py-12">
       <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 font-sans">
         <div className="flex flex-col md:flex-row items-center gap-6">
-          <span className="text-sm font-serif text-foreground font-medium">Алексей Новиков</span>
+          <span className="text-sm font-serif text-foreground font-medium">Глеб Ковалев</span>
           <span className="hidden md:block w-px h-4 bg-foreground/15" />
           <span className="text-xs text-muted">© {year} — Все права защищены</span>
         </div>
@@ -23,7 +23,7 @@ export function Footer() {
           <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">
             GitHub
           </a>
-          <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" className="text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">
+          <a href="https://t.me/gleb_kovalev" target="_blank" rel="noopener noreferrer" className="text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">
             Telegram
           </a>
           <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-xs uppercase tracking-widest text-muted hover:text-accent transition-colors">
